@@ -515,7 +515,10 @@ const TTS=window.speechSynthesis,clips=new Map;let utt=[],vt=0,vrun=0,speaking=f
 const vid=t=>{let h=2166136261;for(const c of new TextEncoder().encode(t))h=Math.imul(h^c,16777619)>>>0;return h.toString(16).padStart(8,'0')};
 const hush=()=>{vrun++;clearTimeout(vt);utt=[];speaking=false;try{node?.stop()}catch{}node=null;try{TTS?.cancel()}catch{}const f=stopTalk;stopTalk=null;f?.()};
 let vh=0;const vmsg=t=>{const e=$('vmsg');e.textContent=t;e.hidden=!t;clearTimeout(vh);if(t)vh=setTimeout(()=>vmsg(''),9000)};
-function clip(t){const id=vid(t);if(!VOICE.has(id))return null;if(!clips.has(id)){const p=fetch('voice/'+id+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((y,n)=>audio().decodeAudioData(b,y,n)));p.catch(()=>clips.delete(id));clips.set(id,p)}return clips.get(id)}
+// Отдельные файлы на сайте; на странице Claude те же клипы сложены в 16 пачек
+const PACKS=false,packs={};
+function load(id){if(!PACKS)return fetch('voice/'+id+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});const k=id[0];packs[k]=packs[k]||fetch('packs/'+k+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete packs[k];throw e});return packs[k].then(j=>Uint8Array.from(atob(j[id]),c=>c.charCodeAt(0)).buffer)}
+function clip(t){const id=vid(t);if(!VOICE.has(id))return null;if(!clips.has(id)){const p=load(id).then(b=>new Promise((y,n)=>audio().decodeAudioData(b,y,n)));p.catch(()=>clips.delete(id));clips.set(id,p)}return clips.get(id)}
 // Возвращает обещание: выполнено, когда фраза сказана или прервана. Без голоса ждёт время на чтение.
 function tell(parts,force){parts=[].concat(parts);const read=()=>new Promise(r=>{const x=setTimeout(r,900+parts.join(' ').length*62);stopTalk=()=>{clearTimeout(x);r()}});hush();if(!force&&!S.voice)return read();
  const run=vrun,cs=parts.map(clip);if(cs.some(c=>!c))return device(parts,read);speaking=true;

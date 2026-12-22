@@ -52,6 +52,7 @@ input[type=range]{accent-color:var(--sun);width:130px;height:44px}input[type=che
 dialog{border:0;border-radius:18px;background:var(--key);color:var(--ink);padding:26px;width:min(560px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto}dialog::backdrop{background:#1b0508bf}
 dialog .in{display:grid;gap:16px}dialog section{border-top:2px solid var(--edge);padding-top:14px;display:grid;gap:8px;justify-items:start}dialog ol{margin:0;padding-left:22px}dialog a{color:var(--felt2)}:root dialog a{color:#86101f}
 .tips{display:grid;gap:12px;margin:0}.tips dt{font-weight:700;color:#86101f}.tips dd{margin:0 0 4px}.adv{background:var(--key);color:var(--ink);border-radius:14px;padding:16px 18px;display:grid;gap:10px;justify-items:start}
+#plan{justify-items:stretch}#plan p,#plan ul{margin:0}#plan ul{list-style:none;padding:0;display:grid;gap:4px;font-weight:600}#plan .ok{color:var(--ok)}.pd{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.pd i{font-style:normal;font-weight:700;font-size:15px;text-align:center;padding:6px 0;border-radius:8px;background:var(--edge)}.pd .f{background:var(--ok);color:#fff}.pd .n{background:var(--sun);outline:2px solid var(--ink)}.pm{height:12px;border-radius:6px;background:var(--edge);overflow:hidden}.pm i{display:block;height:100%;background:var(--sun)}#plan table{border-collapse:collapse;width:100%}#plan td,#plan th{text-align:left;font-weight:400;padding:5px 4px;border-top:1px solid var(--edge)}
 .big svg{width:56px;height:56px}.score{font:400 46px/1 "Yeseva One",Georgia,serif}
 #msg:not(:empty){background:var(--ink);color:#fff;padding:12px 14px;border-radius:10px}
 #vmsg{position:fixed;z-index:5;top:12px;left:50%;transform:translateX(-50%);width:min(560px,calc(100vw - 28px));background:var(--ink);color:#fff;padding:12px 16px;border-radius:12px}
@@ -63,6 +64,7 @@ dialog .in{display:grid;gap:16px}dialog section{border-top:2px solid var(--edge)
 <main id="home">
  <div class="side"><div class="next"><h1>Первая октава</h1><p id="hello"></p><button class="main" id="go"></button></div>
  <div class="row"><button class="soft" id="link"><i class="dot"></i><span></span></button><button class="soft" id="drill">Тренажёр нот</button><button class="soft" id="vo1"></button></div>
+ <div class="adv" id="plan"></div>
  <div class="adv" id="adv"></div>
  <div class="stats" id="stats"></div><div><h3>Минуты за неделю</h3><div class="week" id="week"></div></div>
  <p style="font-size:15px"><button class="line" id="wipe" style="font-size:15px">Начать прогресс заново</button></p></div>
@@ -97,9 +99,10 @@ r05:"M134 -107Q133 -135 114 -154Q95 -173 67 -174Q39 -173 20 -154Q1 -135 0 -107Q0
 fu:"M238 790Q240 786 251 733Q262 679 264 617Q263 523 230 436Q198 349 149 274Q110 215 81 150Q53 85 40 13Q38 1 32 -4Q27 -9 19 -9Q11 -9 5 -6Q0 -3 0 6V245Q52 259 110 334Q167 409 197 478Q208 504 215 544Q221 583 221 628Q221 662 215 696Q210 731 197 765Q194 774 194 780Q194 792 200 799Q205 806 210 809Q215 812 224 807Q234 803 238 790Z",
 fd:"M240 -760Q251 -728 256 -693Q261 -657 261 -623Q260 -576 247 -525Q233 -474 221 -446Q195 -382 147 -326Q98 -271 0 -236V-1Q0 6 5 10Q10 14 16 14Q23 14 31 9Q38 4 40 -8Q55 -79 98 -145Q141 -210 182 -269Q231 -344 268 -431Q304 -518 306 -612Q305 -672 295 -720Q285 -768 278 -793Q276 -801 272 -805Q267 -808 262 -808Q250 -808 242 -795Q233 -782 240 -760Z",
 }; // Знаки: шрифт Bravura, SIL OFL 1.1
-const VOICE=new Set('0001d62c 00195fef 00b09361 02285d80 04d00705 07e16a6b 0808f534 08953be9 08f5c3d8 09944cd7 0a38dfc4 0af67770 0c51ea8f 0c857edd 0eafc0f0 1094b962 122114e3 126503ae 12cbd88b 12f672d5 13c110a6 1497f615 15dc3f2e 162e55bc 16b2b3f7 173fcb3e 18493d56 18513b6c 19c5d0e9 1a183896 1a90f096 1b65812d 1c35d733 1ea8ae63 20cfaa96 215e27f8 2384e6e3 239d613f 23ed81b3 2512bc8f 25f495aa 2643027b 266ca8cd 27003554 2700358d 27bace39 2a89fe8f 2aa50aa0 2b11109e 2b948e3a 2bf556ed 2c915f6f 2d89c2d1 2db7de06 2de1686a 2e1f2322 2f59fb77 2ff5c261 2ff75510 30854b60 30aabbad 350b39bc 3686e99f 36b5d0fd 39c1ef2f 3be3b2f9 3c0b039b 3c499ffb 3df33bbb 3e027aed 3ea8072c 3fe8895c 4051be69 406d434d 408b6e0d 416b3be5 42166154 4222604a 424d5820 42812eac 43107f53 44709cfa 44a5bb22 44e44798 4561518e 4583aa71 46757985 46a2cca2 47572eaa 47da8dc6 480c7253 491f95e5 4a3c39f8 4bcb4ff9 4bfb1732 4c29c36a 4d2c08ab 4dab3671 4e0b6b7e 4ecb96b4 4fd9c322 5172d1a2 51789b3e 51c3d3a2 51d80174 52024a35 52d1fb96 52ddd141 549130c8 54fba6ae 5546ff52 5670ba82 570c7167 5794aa3b 58bd19a1 5940c574 596e81b7 5c314e38 5c3ef1ab 5d7e3ba5 5e1fed58 5e4f90cf 5e5ad509 5ecf8ba5 60d17b8d 60ff6b4d 629daeea 63a4dd6c 643e0950 646250c2 65f7f31c 676c91c5 67d6a128 68a25be7 6965f487 6b14cd6f 6e2b5a88 7069415d 707c4ccf 721c9f4e 7294d8c8 72f88d6b 72fb4263 7416848a 74d40de4 77d13e8d 785c975a 796b3e85 79df7960 7ac1e66d 7b4acd6e 7d2d9edf 7da1df34 7ec4a119 7f754006 809a7aa6 81c54032 849353ce 85fc287a 87704d1d 87794d81 878d5570 87b35a50 87e71d8a 87f39726 88ea77dd 898508e3 89eccc32 8b7c32f0 8d8870e4 8e021a2c 8e1c6739 8ea14493 8f31bf4b 8fd1fbaa 905c411a 90d97eb6 91084197 92159749 92aefc2f 944a4293 9513fa5c 9565f9cb 95c1a6ac 95de1a9b 976c44c5 9844a2fb 990f9798 9a235f18 9be03b20 9be365bd 9d91cec2 9f339c9e a03b5060 a0d9b135 a2d66c51 a4b013ff a5afd4f0 a693a60d a6ca39a9 a8f896b7 a90a44bb a949a5f8 a987d125 ae40200c afa63a54 b02aa320 b0b16916 b2400bbe b27b3e80 b314f0a4 b34a276b b3775f0a b39544ab b3ea4d85 b4ed41ea b5207ceb b7978981 b837de7b b850551b b91e6e1c bc0c3f1c bd507f9f be05a307 be690fe0 c00dac51 c1764c6a c1a0578b c28088c7 c29d6c02 c2b5aef5 c32856b7 c3530e0e c56f26f0 c65f04bc c6abff99 c6c5cfec c6d8ce42 c81dc860 c8931526 c8946263 c8b02104 cb8e9e1c ccb0b0c4 ccfc6e8f cd165542 d07610ac d12b82f6 d17f36b0 d202cef1 d3aed689 d3b5908b d3f9403a d4d87898 d51be159 d65d9fba d70cff00 d7ff55ff d940a066 d9dea4f8 d9f69bc2 daadb118 dc3866e0 dcdf0281 dd451d3e de9bb89d dfee20eb e0891562 e0dcc30e e0f69486 e1385ded e18a589c e1a12ec8 e1fe6cc1 e2fe65d6 e332fbf5 e3ce9cd7 e3d2adbf e425b28c e46997e5 e47e87e3 e5ea9330 e644c73a e65285b3 e6c2dff1 e860e5bf e89176ad e9ca79de ea62a700 ec500d43 ecf5d416 ed0e0b29 ee60ebee ee86f5a1 eec6b0ef ef7bf06d efaec3d9 efba3d06 f0d6b7b5 f5f1fda9 f6d3c8e1 f7153f15 f846d181 f8478305 f85b63a1 f89d8b5c f8c53355 fa9ba92b fc93f59f fca73336 fe2f6605 fef05ab5 fefb54e1 ff8a6b49'.split(' ')); // записанные фразы, папка voice
+const VOICE=new Set('0001d62c 00195fef 00b09361 04d00705 05d48cba 06d5ec73 07e16a6b 0808f534 08953be9 09944cd7 0a38dfc4 0af67770 0b16edbb 0c51ea8f 0c857edd 1094b962 10c4523b 122114e3 126503ae 12cbd88b 12f672d5 13229da0 148d852e 1497f615 14d18e9c 15dc3f2e 162e55bc 16b2b3f7 173fcb3e 18493d56 199d2f28 19c5d0e9 1a90f096 1ab29389 1b4c2347 1b65812d 1c35d733 1ea8ae63 20cfaa96 215e27f8 22546b9a 22cad9a6 23031c7f 2384e6e3 239d613f 23db3b73 23ed81b3 24da953a 2512bc8f 25f495aa 2643027b 266ca8cd 2700358d 27bace39 29d0f188 2a89fe8f 2aa50aa0 2b11109e 2b64083d 2bf556ed 2c575a8b 2c915f6f 2d89c2d1 2db7de06 2dda4ef2 2de1686a 2e1f2322 2ecdfd8e 2f59fb77 2faff847 2ff75510 30187440 30854b60 30aabbad 350b39bc 3686e99f 36b5d0fd 37a14838 38863c80 39a469ef 39c1ef2f 39c66a27 3be3b2f9 3c0b039b 3c499ffb 3dd06503 3df33bbb 3df35274 3e027aed 3ea8072c 3f64ad13 3fe8895c 4051be69 406d434d 40704f00 408b6e0d 4222604a 424d5820 42812eac 42f323fb 43107f53 44709cfa 44a5bb22 44e44798 4561518e 4574cd33 4583aa71 460fc546 46757985 474b110e 47572eaa 4761b9bb 47da8dc6 480c7253 48ea4e5f 491f95e5 4927190c 4a3c39f8 4b3c53b6 4bcb4ff9 4bfb1732 4d19c1b4 4d2c08ab 4dab3671 4e0b6b7e 4ecb96b4 4f9b8cd1 4fd9c322 51789b3e 5183e1dd 51c3d3a2 51d80174 52024a35 52cb27f3 52d1fb96 52d281ea 52ddd141 52f97ea7 549130c8 5546ff52 55538cc4 56468ff4 5670ba82 56e1bc28 570c7167 5794aa3b 58bd19a1 5940c574 596e81b7 5c08b3e3 5c314e38 5c3ef1ab 5d7e3ba5 5daa3d92 5e1fed58 5e5ad509 5ecf8ba5 5ee1d02d 60d17b8d 60ff6b4d 61acda5a 629daeea 63a4dd6c 643e0950 646250c2 64b8f952 65f7f31c 676c91c5 68a25be7 68cfccd3 69134477 6965f487 6b7f5fff 6bc26070 6c54617e 6e2b5a88 7069415d 71d0aac2 721c9f4e 726ef405 7294d8c8 729f88d4 72e081fd 72f88d6b 72fb4263 7416848a 74d40de4 759c555c 76994f4b 77d13e8d 785c975a 796b3e85 7ac1e66d 7ae928c2 7b4acd6e 7b8167a1 7d2d9edf 7da1df34 7ec4a119 7f754006 809a7aa6 81c54032 82155aba 82a392fd 83f3b151 849353ce 85fc287a 86ff8c46 871bc221 87704d1d 87794d81 878d5570 87e71d8a 87f39726 88dd793e 898508e3 89eccc32 8b7c32f0 8b7d33da 8d5c7c08 8d8870e4 8e021a2c 8e0ae744 8e1c6739 8ea14493 8f097ea9 8f112adb 8f25481a 8f31bf4b 8fd1fbaa 905c411a 90d97eb6 90faa85b 91084197 92159749 92aefc2f 944a4293 94c264dc 9565f9cb 95c1a6ac 96b3c96e 976c44c5 98123558 9844a2fb 98aed174 990f9798 995b0029 99979b5e 9a235f18 9be03b20 9d91cec2 9f339c9e a03b5060 a0d9b135 a1187f64 a2d66c51 a4b013ff a5afd4f0 a6ca39a9 a6f89316 a8f896b7 a949a5f8 a987d125 acfe0ce5 adec21eb af1adb66 af3f93b0 afa63a54 afb9c70e b02aa320 b04df794 b0a6664d b0b16916 b2400bbe b27b3e80 b314f0a4 b34a276b b3775f0a b38f8898 b39544ab b3ea4d85 b4ed41ea b5207ceb b59dff22 b7978981 b837de7b b850551b b91e6e1c bba33c95 bc0c3f1c bc645baa bd507f9f be690fe0 bed2208c bf1d7982 c00dac51 c1764c6a c1a0578b c28088c7 c28e9781 c29d6c02 c2b5aef5 c32856b7 c3530e0e c385ec75 c56f26f0 c63e86ef c65f04bc c69c083a c6abff99 c6c5cfec c6d8ce42 c74a9f04 c81dc860 c8931526 c8946263 c8b02104 ca8551c8 cb8e9e1c ccb0b0c4 ceb15ba1 d1161fdf d12b82f6 d17f36b0 d1b2b7f0 d202cef1 d3082b53 d3aed689 d3b5908b d3f9403a d4d87898 d51be159 d65d9fba d70cff00 d7ff55ff d940a066 d9dbefb2 d9dea4f8 d9f69bc2 daadb118 dbe049c3 dc248c9b dc3866e0 dcdf0281 dd451d3e de9bb89d de9bc07c dfee20eb e0714400 e0891562 e0dcc30e e1385ded e1426b42 e18a589c e1a12ec8 e1fe6cc1 e2fe65d6 e332fbf5 e3ce9cd7 e3d2adbf e425b28c e46997e5 e47e87e3 e5ea9330 e644c73a e65285b3 e6c2dff1 e7db3562 e860e5bf e89176ad e9ca79de ea62a700 ebfa0f40 ec500d43 ecf5d416 ed0e0b29 ee60ebee ee86f5a1 eec6b0ef ef7bf06d efaec3d9 efba3d06 efcc680d f0d6b7b5 f0f4c8ca f5f1fda9 f6d3c8e1 f6fe3344 f7153f15 f7dfb738 f805f74e f846d181 f85b63a1 f89d8b5c f8c53355 f978097d fa9ba92b fc93f59f fca73336 fe2f6605 fefb54e1 ff8a6b49'.split(' ')); // записанные фразы, папка voice
 // Песни: общественное достояние, переложения свои. Запись: нота:счёт/палец, аккорд через +, r = пауза, | = такт.
-// s: сцены вступления [текст, действие]. Действия: sit, fingers, pairs, len, bars, show, play, try, fall, pedal.
+// s: сцены вступления [текст, действие]. Действия: sit, fingers, pairs, len, bars, show, play, try, fall. < после ноты: левая рука. R в конце слова: играет правая рука даже ниже До первой октавы.
+// m: второй голос правой руки (мелодия поверх фигур), bt: счётов в такте.
 const ODE='E4 E4 F4 G4|G4 F4 E4 D4|C4 C4 D4 E4|E4:1.5 D4:.5 D4:2|E4 E4 F4 G4|G4 F4 E4 D4|C4 C4 D4 E4|D4:1.5 C4:.5 C4:2';
 const STAR='C4/1 C4/1 G4/4 G4/4|A4/5 A4/5 G4:2/4|F4/4 F4/4 E4/3 E4/3|D4/2 D4/2 C4:2/1|G4/5 G4/5 F4/4 F4/4|E4/3 E4/3 D4:2/2|G4/5 G4/5 F4/4 F4/4|E4/3 E4/3 D4:2/2|C4/1 C4/1 G4/4 G4/4|A4/5 A4/5 G4:2/4|F4/4 F4/4 E4/3 E4/3|D4/2 D4/2 C4:2/1';
 const C_='C3+E3+G3',F_='C3+F3+A3',G_='B2+D3+G3';
@@ -217,7 +220,78 @@ const UNITS=[
  {id:'bells',n:'Бубенцы',d:'Пирпонт, 1857 год',bpm:88,r:'E4 E4 E4:2|E4 E4 E4:2|E4 G4 C4:1.5 D4:.5|E4:4|F4 F4 F4:1.5 F4:.5|F4 E4 E4 E4:.5 E4:.5|E4 D4 D4 E4|D4:2 G4:2|E4 E4 E4:2|E4 E4 E4:2|E4 G4 C4:1.5 D4:.5|E4:4|F4 F4 F4:1.5 F4:.5|F4 E4 E4 E4:.5 E4:.5|G4 G4 F4 D4|C4:4',l:'C3:4|C3:4|C3:4|C3:4|F3:4|C3:4|G3:4|G3:4|C3:4|C3:4|C3:4|C3:4|F3:4|C3:4|G3:4|C3:4',s:[
   ['Праздничная песня. Правая рука не выходит из пяти клавиш.','play E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:3'],
   ['Левая играет по одному звуку: До, Фа или Соль.','try C3 F3 G3'],
-  ['Попробуйте самое известное место.','try E4 G4 C4 D4 E4']]}]]];
+  ['Попробуйте самое известное место.','try E4 G4 C4 D4 E4']]}]],
+['Рука двигается',[
+ {id:'wave',n:'Волны',d:'Аккорд по одной ноте, свой этюд',bpm:66,r:'E4:4|F4:4|D4:4|C4:4|G4:2 E4:2|A4:4/5|G4:2/5 D4:2/2|C4:4',l:'C3/5 E3/3 G3/1 E3/3|C3/5 F3/2 A3/1 F3/2|B2/5 D3/3 G3/1 D3/3|C3/5 E3/3 G3/1 E3/3|C3/5 E3/3 G3/1 E3/3|C3/5 F3/2 A3/1 F3/2|B2/5 D3/3 G3/1 D3/3|C3/5 E3/3 G3/1 E3/3',s:[
+  ['Клавиши аккорда можно нажимать не вместе, а по очереди. Получается волна.','play C3:1/5 E3:1/3 G3:1/1 E3:1/3'],
+  ['Попробуйте левой рукой: До, Ми, Соль и обратно к Ми.','try C3/5 E3/3 G3/1 E3/3'],
+  ['Вторая волна: мизинец на месте, другие пальцы сдвинулись вправо.','try C3/5 F3/2 A3/1 F3/2'],
+  ['Правая рука держит долгие ноты над волнами.','fall']]},
+ {id:'waltz',n:'Вальс',d:'Считаем до трёх, своя пьеса',bpm:92,bt:3,r:'E4:2 G4|F4:2 E4|D4:2 F4|E4:3|E4:2 G4|F4:2 D4|E4:2 D4|C4:3',l:'C3:3|F3:3|G3:3|C3:3|C3:3|G3:3|G3:3|C3:3',s:[
+  ['До сих пор мы считали до четырёх. В вальсе считают до трёх: раз, два, три.','play C3:1 E4:1 E4:1'],
+  ['Раз звучит чуть сильнее. Послушайте мелодию.','play E4:2 G4:1 F4:2 E4:1'],
+  ['Попробуйте начало мелодии.','try E4 G4 F4 E4'],
+  ['Левая рука берёт одну ноту на каждый такт и держит её три счёта.','fall']]},
+ {id:'black',n:'Чёрные клавиши',d:'Что такое диез',bpm:72,r:'D4/1 E4/2 F#4/3 G4/4|A4:2/5 F#4:2/3|G4/4 F#4/3 E4/2 D4/1|E4:4/2|D4/1 E4/2 F#4/3 G4/4|A4:2/5 F#4:2/3|G4/4 F#4/3 E4/2 F#4/3|D4:4/1',s:[
+  ['У чёрных клавиш нет своих имён. Их называют по соседней белой.','show F4 F#4'],
+  ['Чёрная клавиша справа от Фа называется Фа-диез. Диез значит чуть выше.','play F4:1/3 F#4:2/3'],
+  ['На экране диез пишется маленькой решёткой рядом с именем ноты.','show F#4'],
+  ['Поставьте большой палец на Ре. Тогда средний окажется над чёрной клавишей.','play D4:1/1 E4:1/2 F#4:2/3'],
+  ['Попробуйте: Ре, Ми, Фа-диез.','try D4/1 E4/2 F#4/3']]},
+ {id:'green',n:'Зелёные рукава',d:'Старинная английская песня',bpm:84,bt:3,r:'r:2 A4/1|C5:2/2 D5/3|E5:1.5/4 F5:.5/5 E5/4|D5:2/4 B4/2|G4:1.5/1 A4:.5/2 B4/3|C5:2/4 A4/2|A4:1.5/2 G#4:.5/1 A4/2|B4:2/3 G#4/2|E4:2/1 A4/1|C5:2/2 D5/3|E5:1.5/4 F5:.5/5 E5/4|D5:2/4 B4/2|G4:1.5/1 A4:.5/2 B4/3|C5:1.5/4 B4:.5/3 A4/2|G#4:1.5/3 F#4:.5/2 G#4/3|A4:3/4|A4:3/4',l:'r:3|A3:3/1|A3:3/1|G3:3/2|G3:3/2|A3:3/1|A3:3/1|E3:3/4|E3:3/4|A3:3/1|A3:3/1|G3:3/2|G3:3/2|A3:3/1|E3:3/4|A3:3/1|A3:3/1',s:[
+  ['Этой песне больше четырёхсот лет. Она тоже считается до трёх.','play A4:1/1 C5:2/2 D5:1/3 E5:1.5/4 F5:.5/5 E5:1/4'],
+  ['Рука переезжает правее. Большой палец встаёт на Ля.','try A4/1 C5/2 D5/3 E5/4'],
+  ['Здесь есть Соль-диез, чёрная клавиша справа от Соль.','try A4/2 G#4/1 A4/2'],
+  ['Левой руке хватит трёх нот: Ля, Соль и Ми.','try A3/1 G3/2 E3/4'],
+  ['Песня длинная. Учите её частями, спешить некуда.','fall']]},
+ {id:'canon',n:'Канон Пахельбеля',d:'Восемь шагов левой руки по кругу',bpm:60,r:'E5:2/5 D5:2/4|C5:2/3 B4:2/2|A4:2/2 G4:2/1|A4:2/2 B4:2/3|C5:2/5 B4:2/4|A4:2/3 G4:2/2|F4:2/2 E4:2/1|F4:2/2 G4:2/3|E5/5 C5/3 D5/4 B4/2|C5/3 A4/1 B4/3 G4/1|A4/3 F4/1 G4/3 E4/1|F4/1 A4/3 G4/2 B4/4|C5:4/5',l:'C3:2/5 G3:2/2|A3:2/1 E3:2/4|F3:2/3 C3:2/5|F3:2/3 G3:2/2|C3:2/5 G3:2/2|A3:2/1 E3:2/4|F3:2/3 C3:2/5|F3:2/3 G3:2/2|C3:2/5 G3:2/2|A3:2/1 E3:2/4|F3:2/3 C3:2/5|F3:2/3 G3:2/2|C3:4/5',s:[
+  ['Левая рука ходит по кругу из восьми нот. Послушайте.','play C3:1/5 G3:1/2 A3:1/1 E3:1/4 F3:1/3 C3:1/5 F3:1/3 G3:1/2'],
+  ['Попробуйте первые четыре ноты круга.','try C3/5 G3/2 A3/1 E3/4'],
+  ['Правая рука спускается по соседним клавишам.','try E5/5 D5/4 C5/3 B4/2'],
+  ['Круг повторяется три раза, а мелодия меняется.','fall']]}]],
+['Лёгкая классика',[
+ {id:'minuet',n:'Менуэт',d:'Петцольд, танец на три счёта',bpm:80,bt:3,r:'D5/5 G4:.5/1 A4:.5/2 B4:.5/3 C5:.5/4|D5/5 G4/1 G4/1|E5/3 C5:.5/1 D5:.5/2 E5:.5/3 F#5:.5/4|G5/5 G4/1 G4/1|C5/4 D5:.5/5 C5:.5/4 B4:.5/3 A4:.5/2|B4/3 C5:.5/4 B4:.5/3 A4:.5/2 G4:.5/1|F#4/1 G4:.5/2 A4:.5/3 B4:.5/4 G4:.5/2|A4:3/3|D5/5 G4:.5/1 A4:.5/2 B4:.5/3 C5:.5/4|D5/5 G4/1 G4/1|E5/3 C5:.5/1 D5:.5/2 E5:.5/3 F#5:.5/4|G5/5 G4/1 G4/1|C5/4 D5:.5/5 C5:.5/4 B4:.5/3 A4:.5/2|B4/3 C5:.5/4 B4:.5/3 A4:.5/2 G4:.5/1|A4/3 B4:.5/4 A4:.5/3 G4:.5/2 F#4:.5/1|G4:3/2',l:'G3:3/4|B3:3/2|C4:3/1|B3:3/2|A3:3/3|G3:3/4|D3:3/5|D3:3/5|G3:3/4|B3:3/2|C4:3/1|B3:3/2|A3:3/3|G3:3/4|D3:3/5|G3:3/4',s:[
+  ['Менуэт, это старинный танец. Считаем до трёх.','play D5:1/5 G4:.5/1 A4:.5/2 B4:.5/3 C5:.5/4 D5:1/5 G4:1/1 G4:1/1'],
+  ['Короткие ноты идут по две на один счёт. Скажите: раз и, два и, три и.','play G4:.5/1 A4:.5/2 B4:.5/3 C5:.5/4 D5:1/5'],
+  ['Попробуйте начало правой рукой.','try D5/5 G4/1 A4/2 B4/3 C5/4 D5/5'],
+  ['В левой руке одна нота на такт. Мизинец стоит на Ре.','try G3/4 B3/2 C4/1< B3/2'],
+  ['Здесь слева тоже встречается До в середине. Смотрите на цвет полоски, она синяя.','fall']]},
+ {id:'elise',n:'К Элизе',d:'Бетховен, самое начало',bpm:66,bt:3,r:'r:2 E5:.5/5 D#5:.5/4|E5:.5/5 D#5:.5/4 E5:.5/5 B4:.5/2 D5:.5/4 C5:.5/3|A4/1 r:.5 C4:.5/1 E4:.5/2 A4:.5/4|B4/5 r:.5 E4:.5/1 G#4:.5/2 B4:.5/4|C5/5 r:.5 E4:.5/1 E5:.5/5 D#5:.5/4|E5:.5/5 D#5:.5/4 E5:.5/5 B4:.5/2 D5:.5/4 C5:.5/3|A4/1 r:.5 C4:.5/1 E4:.5/2 A4:.5/4|B4/5 r:.5 E4:.5/1 C5:.5/4 B4:.5/3|A4:3/2',l:'r:3|r:3|A2:.5/5 E3:.5/2 A3:.5/1 r:1.5|E2:.5/5 E3:.5/2 G#3:.5/1 r:1.5|A2:.5/5 E3:.5/2 A3:.5/1 r:1.5|r:3|A2:.5/5 E3:.5/2 A3:.5/1 r:1.5|E2:.5/5 E3:.5/2 G#3:.5/1 r:1.5|A2:3/5',s:[
+  ['Это знаменитое начало пьесы Бетховена. Она начинается с двух соседних клавиш.','play E5:.5/5 D#5:.5/4 E5:.5/5 D#5:.5/4 E5:.5/5 B4:.5/2 D5:.5/4 C5:.5/3 A4:1.5/1'],
+  ['Ре-диез, это чёрная клавиша слева от Ми. Покачайтесь между ними.','try E5/5 D#5/4 E5/5 D#5/4 E5/5'],
+  ['Дальше мелодия спускается.','try B4/2 D5/4 C5/3 A4/1'],
+  ['Левая рука отвечает волной из трёх нот.','try A2/5 E3/2 A3/1'],
+  ['Руки играют по очереди, поэтому это проще, чем кажется.','fall']]},
+ {id:'prelude',n:'Прелюдия Баха',d:'До мажор, начало в упрощении',bpm:52,r:'r:1 G4:.5/1 C5:.5/3 E5:.5/5 G4:.5/1 C5:.5/3 E5:.5/5|r:1 A4:.5/1 D5:.5/3 F5:.5/5 A4:.5/1 D5:.5/3 F5:.5/5|r:1 G4:.5/1 D5:.5/4 F5:.5/5 G4:.5/1 D5:.5/4 F5:.5/5|r:1 G4:.5/1 C5:.5/3 E5:.5/5 G4:.5/1 C5:.5/3 E5:.5/5|r:1 A4:.5/1 E5:.5/3 A5:.5/5 A4:.5/1 E5:.5/3 A5:.5/5|r:1 F#4:.5/1 A4:.5/2 D5:.5/4 F#4:.5/1 A4:.5/2 D5:.5/4|r:1 G4:.5/1 D5:.5/3 G5:.5/5 G4:.5/1 D5:.5/3 G5:.5/5|r:1 A4:.5/1 D5:.5/3 F5:.5/5 A4:.5/1 D5:.5/3 F5:.5/5|r:1 G4:.5/1 D5:.5/4 F5:.5/5 G4:.5/1 D5:.5/4 F5:.5/5|G4+C5+E5:4/1+3+5',l:'C4:.5/3 E4:.5/1 r:3|C4:.5/2 D4:.5/1 r:3|B3:.5/3 D4:.5/1 r:3|C4:.5/3 E4:.5/1 r:3|C4:.5/3 E4:.5/1 r:3|C4:.5/2 D4:.5/1 r:3|B3:.5/3 D4:.5/1 r:3|C4:.5/2 D4:.5/1 r:3|B3:.5/3 D4:.5/1 r:3|C4+E4:4/3+1',s:[
+  ['Вся прелюдия сделана из одного рисунка. Две ноты левой, потом три ноты правой, и правая повторяет.','play C4:.5/3< E4:.5/1< G4:.5/1 C5:.5/3 E5:.5/5 G4:.5/1 C5:.5/3 E5:.5/5'],
+  ['Попробуйте рисунок медленно. Первые две ноты играет левая рука.','try C4/3< E4/1< G4/1 C5/3 E5/5'],
+  ['Рисунок остаётся, меняются только клавиши.','play C4:.5/2< D4:.5/1< A4:.5/1 D5:.5/3 F5:.5/5 A4:.5/1 D5:.5/3 F5:.5/5'],
+  ['Играйте ровно и тихо, как капли воды.','fall']]}]],
+['К Лунной сонате',[
+ {id:'rain',n:'Дождь в окне',d:'Своя пьеса, счёт до шести',bpm:104,bt:6,r:'A3/1 C4/3 E4/5 A3/1 C4/3 E4/5|A3/1 C4/3 F4/5 A3/1 C4/3 F4/5|G3/1 C4/3 E4/5 G3/1 C4/3 E4/5|G3/1 B3/3 D4/5 G3/1 B3/3 D4/5|A3/1 C4/3 E4/5 A3/1 C4/3 E4/5|A3/1 C4/3 F4/5 A3/1 C4/3 F4/5|G3/1 C4/3 E4/5 G3/1 C4/3 E4/5|G3/1 B3/3 D4/5 G3/1 B3/3 D4/5|A3+C4+E4:6/1+3+5',l:'A2:6/2|F2:6/4|C3:6/1|G2:6/3|A2:6/2|F2:6/4|C3:6/1|G2:6/3|A2:6/2',s:[
+  ['Теперь считаем до шести. Правая рука играет две группы по три ноты.','playR A3:1/1 C4:1/3 E4:1/5 A3:1/1 C4:1/3 E4:1/5'],
+  ['Попробуйте одну группу правой рукой. Первый палец на Ля.','tryR A3/1 C4/3 E4/5'],
+  ['Левая берёт одну низкую ноту и держит её все шесть счётов.','tryR A2/2'],
+  ['Теперь вместе: низкая нота слева и первая нота справа.','tryR A2+A3/2+1 C4/3 E4/5'],
+  ['Так же устроена Лунная соната. Это наша подготовка к ней.','fall']]},
+ {id:'moon1',n:'Лунная: правая рука',d:'Бетховен, рисунок из трёх нот',bpm:92,bt:6,r:'E3/1 A3/2 C4/3 E3/1 A3/2 C4/3|E3/1 A3/2 C4/3 E3/1 A3/2 C4/3|E3/1 A3/2 C4/3 E3/1 A3/2 C4/3|E3/1 A3/2 C4/3 E3/1 A3/2 C4/3|F3/1 A3/2 C4/3 F3/1 A3/2 C4/3|F3/1 Bb3/2 D4/4 F3/1 Bb3/2 D4/4|E3/1 G#3/2 D4/4 E3/1 A3/2 C4/3|E3/1 A3/3 B3/4 D3/1 G#3/2 B3/4|C3/1 E3/2 A3/4 E3/1 A3/2 C4/3|E3+A3+C4:6/1+2+3',s:[
+  ['Мы дошли до Лунной сонаты. Здесь она немного упрощена и перенесена на удобные клавиши.','playR E3:1/1 A3:1/2 C4:1/3 E3:1/1 A3:1/2 C4:1/3'],
+  ['Правая рука стоит ниже, чем обычно. Большой палец на Ми слева от середины.','tryR E3/1 A3/2 C4/3'],
+  ['Здесь есть Си-бемоль. Бемоль значит чуть ниже. Это чёрная клавиша слева от Си.','playR B3:1/3 Bb3:2/3'],
+  ['Попробуйте группу с этой клавишей.','tryR F3/1 Bb3/2 D4/4'],
+  ['И группу с Соль-диезом.','tryR E3/1 G#3/2 D4/4'],
+  ['Играйте тихо и ровно. Пусть клавиши звучат почти шёпотом.','fall']]},
+ {id:'moon2',n:'Лунная: две руки',d:'Добавляем низкие ноты',bpm:84,bt:6,r:'E3/1 A3/2 C4/3 E3/1 A3/2 C4/3|E3/1 A3/2 C4/3 E3/1 A3/2 C4/3|E3/1 A3/2 C4/3 E3/1 A3/2 C4/3|E3/1 A3/2 C4/3 E3/1 A3/2 C4/3|F3/1 A3/2 C4/3 F3/1 A3/2 C4/3|F3/1 Bb3/2 D4/4 F3/1 Bb3/2 D4/4|E3/1 G#3/2 D4/4 E3/1 A3/2 C4/3|E3/1 A3/3 B3/4 D3/1 G#3/2 B3/4|C3/1 E3/2 A3/4 E3/1 A3/2 C4/3|E3+A3+C4:6/1+2+3',l:'A2:6/1|A2:6/1|G2:6/2|G2:6/2|F2:6/3|D2:6/5|E2:6/4|E2:6/4|A2:6/1|A2:6/1',s:[
+  ['Правую руку вы уже знаете. Левая берёт по одной низкой ноте и медленно спускается.','playR A2:2/1 G2:2/2 F2:2/3 D2:2/5 E2:2/4'],
+  ['Попробуйте левой этот спуск.','tryR A2/1 G2/2 F2/3 D2/5 E2/4'],
+  ['Низкая нота всегда нажимается вместе с первой нотой справа.','tryR A2+E3/1+1 A3/2 C4/3'],
+  ['Держите её, пока правая играет две группы.','fall']]},
+ {id:'moon3',n:'Лунная соната',d:'Бетховен, начало с мелодией в упрощении',bpm:76,bt:6,m:'r:6|r:6|r:6|r:6|r:6|r:6|r:6|r:6|r:6|r:3 E4:2/5 E4/5|E4:6/5|r:3 E4:2/5 E4/5|E4:6/5|F4:6/5|E4:3/5 D4:3/5|r:6|r:6|r:6',r:'E3/1 A3/2 C4/3 E3/1 A3/2 C4/3|E3/1 A3/2 C4/3 E3/1 A3/2 C4/3|E3/1 A3/2 C4/3 E3/1 A3/2 C4/3|E3/1 A3/2 C4/3 E3/1 A3/2 C4/3|F3/1 A3/2 C4/3 F3/1 A3/2 C4/3|F3/1 Bb3/2 D4/4 F3/1 Bb3/2 D4/4|E3/1 G#3/2 D4/4 E3/1 A3/2 C4/3|E3/1 A3/3 B3/4 D3/1 G#3/2 B3/4|C3/1 E3/2 A3/4 E3/1 A3/2 C4/3|E3/1 A3/2 C4/3 E3/1 A3/2 C4/3|E3/1 B3/3 D4/4 E3/1 B3/3 D4/4|E3/1 B3/3 D4/4 E3/1 B3/3 D4/4|E3/1 A3/2 C4/3 E3/1 A3/2 C4/3|F3/1 A3/2 D4/4 F3/1 A3/2 D4/4|E3/1 G3/2 C4/4 F3/1 G3/2 B3/3|E3/1 G3/2 C4/4 E3/1 G3/2 C4/4|E3/1 G#3/2 D4/4 E3/1 G#3/2 B3/4|E3+A3+C4:6/1+2+3',l:'A2:6/1|A2:6/1|G2:6/2|G2:6/2|F2:6/3|D2:6/5|E2:6/4|E2:6/4|A2:6/1|A2:6/1|G#2:6/2|G#2:6/2|A2:6/1|D2:6/5|G2:6/2|C3:6/1|E2:6/4|A2:6/1',s:[
+  ['Осталось добавить мелодию. Её играет мизинец правой руки поверх рисунка.','playR E3+E4:1/1+5 A3:1/2 C4:1/3'],
+  ['Попробуйте. Мизинец на Ми держит, остальные продолжают.','tryR E3+E4/1+5 A3/2 C4/3'],
+  ['Мелодия начинается с десятого такта. До него всё уже знакомо.','fall'],
+  ['Мизинец играет чуть громче, а всё остальное тише. Тогда мелодия поёт.','playR F3+F4:1/1+5 A3:1/2 D4:1/4 F3:1/1 A3:1/2 D4:1/4'],
+  ['Учите по кусочкам и отдельно каждой рукой. Вы уже прошли большой путь.','fall']]}]]];
 const $=i=>document.getElementById(i),RU={C:'До',D:'Ре',E:'Ми',F:'Фа',G:'Соль',A:'Ля',B:'Си'},SEMI={C:0,D:2,E:4,F:5,G:7,A:9,B:11},LET='CDEFGAB';
 const midiOf=n=>12*(+n.at(-1)+1)+SEMI[n[0]]+(n[1]=='#'?1:n[1]=='b'?-1:0),nmOf=n=>RU[n[0]]+(n[1]=='#'?'♯':n[1]=='b'?'♭':'');
 const PC=['До','До♯','Ре','Ре♯','Ми','Фа','Фа♯','Соль','Соль♯','Ля','Ля♯','Си'],name=m=>PC[m%12],isBlack=m=>[1,3,6,8,10].includes(m%12);
@@ -229,13 +303,13 @@ function parse(s,hand,bt=4){const out=[];let beat=0;
   else ns.split('+').forEach((n,i)=>{const w=LET.indexOf(n[0]),finger=fg[i]||(n=='C5'?5:hand=='r'?w+1:5-w);
    out.push({beat,dur,hand,midi:midiOf(n),nm:nmOf(n),acc:n[1]=='#'||n[1]=='b'?n[1]:'',step:+n.at(-1)*7+w,finger})});
   beat+=dur})});return out}
-function build(L){const bt=L.bt||4,all=[...parse(L.r,'r',bt),...parse(L.l,'l',bt)],map=new Map;
+function build(L){const bt=L.bt||4,all=[...parse(L.r,'r',bt),...parse(L.m,'r',bt).filter(n=>!n.rest),...parse(L.l,'l',bt)],map=new Map;
  all.filter(n=>!n.rest).forEach(n=>{if(!map.has(n.beat))map.set(n.beat,{beat:n.beat,notes:[]});map.get(n.beat).notes.push(n)});
  return{bt,r:L.r,l:L.l,all,groups:[...map.values()].sort((a,b)=>a.beat-b.beat),end:Math.ceil((Math.max(...all.map(n=>n.beat+n.dur))-.01)/bt)*bt}}
 const LES=UNITS.flatMap(u=>u[1]);
 
 /* ---------- прогресс ---------- */
-const KEY='pervaya-oktava-1',blank=()=>({v:1,e:0,les:{},days:{},notes:{},runs:[],names:true,tempo:70,voice:true,view:'bars'});
+const KEY='pervaya-oktava-1',blank=()=>({v:1,e:0,les:{},days:{},notes:{},runs:[],plan:{},hist:{},names:true,tempo:70,voice:true,view:'bars'});
 let S=blank(),cloud=null,saving=Promise.resolve();
 const good=o=>o&&o.v===1&&o.les&&o.days&&o.notes;
 try{const o=JSON.parse(localStorage.getItem(KEY));if(good(o))S={...blank(),...o}}catch{}
@@ -243,7 +317,9 @@ function merge(a,b){if((a.e||0)!==(b.e||0))return (a.e||0)>(b.e||0)?a:b;const o=
  for(const k in b.les){const x=o.les[k],y=b.les[k];o.les[k]=x?{s:Math.max(x.s,y.s),a:Math.max(x.a,y.a),n:Math.max(x.n,y.n)}:y}
  for(const k in b.days)o.days[k]=Math.max(o.days[k]||0,b.days[k]);
  for(const k in b.notes){const x=o.notes[k],y=b.notes[k];if(!x||y[0]+y[1]>x[0]+x[1])o.notes[k]=y}
- const seen=new Map;[...(a.runs||[]),...(b.runs||[])].forEach(x=>seen.set(x.t,x));o.runs=[...seen.values()].sort((x,y)=>x.t-y.t).slice(-20);return o}
+ const seen=new Map;[...(a.runs||[]),...(b.runs||[])].forEach(x=>seen.set(x.t,x));o.runs=[...seen.values()].sort((x,y)=>x.t-y.t).slice(-20);
+ o.plan={...b.plan};for(const k in a.plan)o.plan[k]=Math.min(a.plan[k],o.plan[k]||1/0);
+ o.hist={...b.hist};for(const k in a.hist)if(!o.hist[k]||a.hist[k].n>=o.hist[k].n)o.hist[k]=a.hist[k];return o}
 function save(up){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}
  if(up&&cloud){const d=JSON.parse(JSON.stringify(S));saving=saving.then(()=>cloud.set(d)).catch(()=>{})}}
 (async()=>{try{const c=window.claude;if(!c?.use)return;const[db,user]=await Promise.all([c.use('db'),c.use('user')]);if(!db||!user)return;
@@ -258,14 +334,14 @@ const plural=(n,a,b,c)=>n%10==1&&n%100!=11?a:n%10>1&&n%10<5&&(n%100<12||n%100>14
 const got=id=>S.les[id]?.s||0,nextL=()=>LES.find(l=>got(l.id)<1)||LES.find(l=>got(l.id)<3)||LES[0];
 const weakest=()=>Object.entries(S.notes).filter(([,v])=>v[0]+v[1]>4&&v[1]).sort((a,b)=>b[1][1]/(b[1][0]+b[1][1])-a[1][1]/(a[1][0]+a[1][1])).slice(0,3).map(([k])=>+k);
 function home(){voiceUi();
- const nx=nextL(),done=LES.filter(l=>got(l.id)).length,st=LES.reduce((a,l)=>a+got(l.id),0);
- $('hello').textContent=done?`Пройдено ${done} из ${LES.length} уроков.`:'Пианино с самого нуля: от первой клавиши до песен двумя руками.';
+ const pi=planNow(),todo=PLAN[pi]?.[1].find(id=>!stepDone(pi,id)),nx=todo?LES.find(l=>l.id==todo):nextL(),done=LES.filter(l=>got(l.id)).length,st=LES.reduce((a,l)=>a+got(l.id),0);
+ $('hello').textContent=done?`Пройдено ${done} из ${LES.length} уроков.`:'Пианино с самого нуля: от первой клавиши до Лунной сонаты.';
  $('go').textContent=(done?'Продолжить: ':'Начать: ')+nx.n;$('go').onclick=()=>open_(nx);
  let sr=0;for(let i=S.days[day()]?0:1;S.days[day(ago(i))];i++)sr++;
  const wk=[6,5,4,3,2,1,0].map(i=>{const d=ago(i);return{l:['вс','пн','вт','ср','чт','пт','сб'][d.getDay()],m:Math.round((S.days[day(d)]||0)/60),t:!i}}),mx=Math.max(10,...wk.map(w=>w.m));
  $('stats').innerHTML=[[st+'/'+LES.length*3,'звёзд'],[sr,plural(sr,'день','дня','дней')+' подряд'],[Math.round(Object.values(S.days).reduce((a,b)=>a+b,0)/60),'минут всего']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
  $('week').innerHTML=wk.map(w=>`<div class="${w.t?'t':''}">${w.m||''}<i style="height:${w.m/mx*76}px"></i>${w.l}</div>`).join('');
- advice(nx);
+ planUi();advice(nx);
  $('units').innerHTML=UNITS.map(([t,ls])=>`<section class="unit"><h3>${t}</h3><div class="keys">${ls.map((l,i)=>`<button class="les ${i<ls.length-1&&i!=2?'blk':''} ${l==nx?'now':''}" data-id="${l.id}"><span>${l.n}<small>${l.d}</small></span>${starSvg(got(l.id))}</button>`).join('')}</div></section>`).join('');
  status()}
 $('units').onclick=e=>{const b=e.target.closest('.les');if(b)open_(LES.find(l=>l.id==b.dataset.id))};
@@ -336,8 +412,9 @@ $('link').onclick=$('link2').onclick=()=>{halt();IN?.pause();$('conn').showModal
 /* ---------- экран: падающие полоски или ноты ---------- */
 const NS='http://www.w3.org/2000/svg';let G=null,cur=null,sec=null,mode='talk',P=null,geo=null;
 const glyph=(g,x,y,s,extra='')=>`<path d="${GL[g]}" transform="translate(${x} ${y}) scale(${s/1000})" ${extra}/>`;
+const asNotes=()=>P.bt<6&&(cur?.v||S.view)=='notes'; // для уроков на шесть счётов есть только полоски
 const COL={r:'#a3182b',l:'#1f4e79'};
-function draw(){if(!P)return;const el=$('staff');if(!el.clientWidth||!el.clientHeight)return;(cur?.v||S.view)=='notes'?drawNotes(el):drawBars(el);move(G?.pos??0);paint();dots(G?.pos??0)}
+function draw(){if(!P)return;const el=$('staff');if(!el.clientWidth||!el.clientHeight)return;asNotes()?drawNotes(el):drawBars(el);move(G?.pos??0);paint();dots(G?.pos??0)}
 function drawBars(el){const W=el.clientWidth,H=el.clientHeight,Y=H-10,ppb=Math.max(P.bt>4?34:44,Math.min(110,H/(P.bt>4?9:5.6)));geo={ppb,Y,bars:1};
  let s='';for(let b=0;b<=P.end;b++){const k=b%P.bt==0;s+=`<path d="M0 ${-b*ppb}H${W}" stroke="#1b1412" stroke-width="${k?2.5:1}" opacity="${k?.5:.13}"/>`;if(b<P.end)s+=`<text x="8" y="${-b*ppb-7}" font-size="15" font-weight="600" fill="#665a50">${k?'такт '+(b/P.bt+1)+' · 1':b%P.bt+1}</text>`}
  P.groups.forEach((g,gi)=>g.notes.forEach(n=>{const k=KB[n.midi];if(!k)return;const x=k.offsetLeft+3,w=k.offsetWidth-6,h=n.dur*ppb-5,y=-(n.beat+n.dur)*ppb+2,cx=x+w/2,rr=Math.min(14,w/2-2,h/2-2),f=Math.min(18,Math.max(12,w*.34)),nm=n.nm||name(n.midi);
@@ -393,8 +470,8 @@ function hand(h,m,f,press=[]){const el=$('hand'),W=el.clientWidth,H=el.clientHei
 /* ---------- вступление: сцены с голосом, рукой и «попробуйте вы» ---------- */
 let IN=null;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-function act(a){const [k,...x]=a.split(' '),h=(x[0]||'').match(/\d/)&&midiOf(x[0].split(/[+:/]/)[0])<60?'l':'r';
- return{k,h,x,ns:x.map(t=>{const[p,f]=t.split('/'),[c,d]=p.split(':'),fs=(f||'').split('+');return{dur:+(d||1),notes:c.split('+').map((n,i)=>{const m=midiOf(n),hh=m<60?'l':'r',w=LET.indexOf(n[0]);return{midi:m,nm:nmOf(n),hand:hh,finger:+(fs[i]||(n=='C5'?5:hh=='r'?Math.min(5,w+1):Math.max(1,5-w)))}})}})}}
+function act(a){const [k0,...x]=a.split(' '),R=k0.endsWith('R'),k=k0.replace('R',''),lim=R?48:60,h=(x[0]||'').match(/\d/)&&midiOf(x[0].split(/[+:/]/)[0])<lim?'l':'r';
+ return{k,h,x,ns:x.map(t0=>{const L=t0.endsWith('<'),t=t0.replace('<',''),[p,f]=t.split('/'),[c,d]=p.split(':'),fs=(f||'').split('+');return{dur:+(d||1),notes:c.split('+').map((n,i)=>{const m=midiOf(n),hh=L||m<lim?'l':'r',w=LET.indexOf(n[0]);return{midi:m,nm:nmOf(n),hand:hh,finger:+(fs[i]||(n=='C5'?5:hh=='r'?Math.min(5,w+1):Math.max(1,5-w)))}})}})}}
 const PIC={
  sit:`<svg viewBox="0 0 420 230"><path d="M0 214H420" stroke="#1b1412" stroke-width="4"/><path d="M250 98h150v18H250z" fill="#1b1412"/><path d="M258 92h84v9h-84z" fill="#fffaf0" stroke="#1b1412" stroke-width="2"/><path d="M345 40h55v60h-55z" fill="#a3182b"/><path d="M270 116v98M385 116v98" stroke="#1b1412" stroke-width="9"/><path d="M95 146h88v12H95z" fill="#a3182b"/><path d="M108 158v56M170 158v56" stroke="#a3182b" stroke-width="8"/><g fill="none" stroke="#1f4e79" stroke-linecap="round"><path d="M143 134V74" stroke-width="38"/><path d="M146 136h72" stroke-width="26"/></g><path d="M218 138v68h24" fill="none" stroke="#1b1412" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M146 66l22 32h96" fill="none" stroke="#efc4a4" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><circle cx="146" cy="30" r="21" fill="#efc4a4"/><path d="M124 32a23 23 0 0 1 42-14q-20 0-24 26z" fill="#3a2219"/><path d="M168 98H330" stroke="#00756a" stroke-width="3" stroke-dasharray="7 6"/><text x="176" y="84" font-size="15" font-weight="600" fill="#00756a">локоть вровень</text></svg>`,
  len:()=>`<svg viewBox="0 0 420 200">${[1,2,4].map((d,i)=>`<rect x="70" y="${20+i*58}" width="${d*80}" height="40" rx="9" fill="#a3182b"/>${Array.from({length:d},(_,j)=>`<text x="${110+j*80}" y="${47+i*58}" fill="#fff" font-size="20" font-weight="700" text-anchor="middle">${j+1}</text>`).join('')}`).join('')}</svg>`,
@@ -445,10 +522,10 @@ function begin(){leave();halt();hush();audio();$('start').textContent='Оста�
 const PRAISE=['Верно!','Отлично!','Получилось!','Хорошо!'];
 function waiting(){let i=0,errs=0,clean=0,dirty=false,raf,early=0,down={};const gs=P.groups,ms=60000/(cur.bpm*.92);let since=performance.now(),last=since;gs.forEach(g=>{g.err=0;g.wait=0});
  G={pos:0,run:()=>i>0&&me.pos<(gs[i]?.beat??P.end)-.02,chord:()=>gs[i]?.notes.length>1,next:()=>gs[i],pend:()=>gs[i]?.notes.filter(n=>n.st!='ok').map(n=>n.midi)||[],stop:()=>cancelAnimationFrame(raf),
-  off(m){const d=down[m];delete down[m];if(d&&d.dur>=2&&performance.now()-d.t<d.dur*ms*.5&&me.pos<d.beat+d.dur*.5){say(`Держите дольше: ${d.dur} счёта, пока клавиша зелёная`,'bad');if(!early++&&!mic)tell([Y.longer])}},
+  off(m){const d=down[m];delete down[m];if(d&&d.dur>=2&&performance.now()-d.t<d.dur*ms*.5&&me.pos<d.beat+d.dur*.5){say(`Держите дольше: ${d.dur} счёт${d.dur<5?'а':'ов'}, пока клавиша зелёная`,'bad');if(!early++&&!mic)tell([Y.longer])}},
   on(m,from){const g=gs[i];if(!g)return;const n=g.notes.find(n=>n.midi==m&&n.st!='ok');
-   if(n){n.st='ok';flash(m,'hit',n.dur*ms-60);if(from=='midi')down[m]={t:performance.now(),dur:n.dur,beat:n.beat};stat(m,!dirty);if(g.notes.every(n=>n.st=='ok')){if(!dirty)clean++;else g.err=1;g.wait=performance.now()-since;since=performance.now();dirty=false;i++;const d=Math.max(...g.notes.map(n=>n.dur));say(d>1?`${g.notes.map(n=>n.nm).join(' и ')}. Держите ${d==1.5?'полтора':d} счёта`:'Верно, '+g.notes.map(n=>n.nm).join(' и '),'ok');if(i==gs.length)return setTimeout(()=>G==me&&finish(clean/gs.length,{ms:0,wrong:errs}),Math.min(2600,d*ms))}}
-   else if(!g.notes.some(n=>n.midi==m)&&!(from=='mic'&&(gs[i-1]?.notes.some(n=>(n.midi-m)%12==0)||g.notes.some(n=>(n.midi-m)%12==0)))){const w=g.notes.filter(n=>n.st!='ok');if(!dirty)w.forEach(x=>stat(x.midi,false));const first=!dirty;errs++;dirty=true;flash(m,'miss');say(`Это ${name(m)}. Нужна ${w.map(x=>x.nm).join(' и ')}${w[0].midi>m?', правее':', левее'}`,'bad');if(first&&!mic)tell([Y.need(w[0].nm,w[0].midi>m)])}
+   if(n){n.st='ok';flash(m,'hit',n.dur*ms-60);if(from=='midi')down[m]={t:performance.now(),dur:n.dur,beat:n.beat};stat(m,!dirty);if(g.notes.every(n=>n.st=='ok')){if(!dirty)clean++;else g.err=1;g.wait=performance.now()-since;since=performance.now();dirty=false;i++;const d=Math.max(...g.notes.map(n=>n.dur));say(d>1?`${g.notes.filter(n=>n.dur==d).map(n=>n.nm).join(' и ')}. Держите ${d==1.5?'полтора счёта':d+' счёт'+(d<5?'а':'ов')}`:'Верно, '+g.notes.map(n=>n.nm).join(' и '),'ok');if(i==gs.length)return setTimeout(()=>G==me&&finish(clean/gs.length,{ms:0,wrong:errs}),Math.min(2600,d*ms))}}
+   else if(!g.notes.some(n=>n.midi==m)&&!(from=='mic'&&(gs[i-1]?.notes.some(n=>(n.midi-m)%12==0)||g.notes.some(n=>(n.midi-m)%12==0)))){const w=g.notes.filter(n=>n.st!='ok');if(!dirty)w.forEach(x=>stat(x.midi,false));const first=!dirty;errs++;dirty=true;flash(m,'miss');say(`Это ${name(m)}. Нужна нота ${w.map(x=>x.nm).join(' и ')}${w[0].midi>m?', правее':', левее'}`,'bad');if(first&&!mic)tell([Y.need(w[0].nm,w[0].midi>m)])}
    paint();aim()}};const me=G;
  // Полоска едет вниз ровно столько, сколько держать клавишу
  const f=()=>{if(G!=me)return;const now=performance.now(),dt=(now-last)/ms;last=now;const to=gs[i]?.beat??P.end,from=i?gs[i-1].beat:0;if(me.pos<from)me.pos+=(from-me.pos)*.3+.001;else me.pos=Math.min(to,me.pos+dt);move(me.pos);dots(me.pos);raf=requestAnimationFrame(f)};f();aim();say('Нажмите жёлтую клавишу. Я подожду.');if(!mic)tell([Y.start])}
@@ -465,8 +542,8 @@ function timed(demo){const gs=P.groups,bt=P.bt,sp=demo?.85:S.tempo/100,ms=60000/
 const NUM=['ноль','один','два','три','четыре','пять','шесть','семь','восемь','девять','десять','одиннадцать','двенадцать','тринадцать','четырнадцать','пятнадцать','шестнадцать','семнадцать','восемнадцать','девятнадцать'],TEN=['','','двадцать','тридцать','сорок','пятьдесят','шестьдесят','семьдесят','восемьдесят','девяносто'];
 const num=n=>n==100?'сто':n<20?NUM[n]:TEN[n/10|0]+(n%10?' '+NUM[n%10]:''),aloud=n=>n.replace('♯','-диез').replace('♭','-бемоль');
 // Фразы с подстановкой: их же перебирает tools/voice, чтобы записать голос заранее
-const Y={need:(n,r)=>`Нужна ${aloud(n)}, ${r?'правее':'левее'}.`,acc:p=>`Точность: ${num(p)} ${plural(p,'процент','процента','процентов')}.`,err:(n,l)=>`Чаще всего ошибка на ноте ${aloud(n)}${l?' в левой руке':''}.`,place:(a,b)=>b>a?`Трудное место: такты ${num(a)} и ${num(b)}.`:`Трудное место: такт ${num(a)}.`,speed:x=>`Прибавьте скорость до ${num(x)=='сто'?'ста':({60:'шестидесяти',70:'семидесяти',80:'восьмидесяти',90:'девяноста'})[x]} процентов.`,song:n=>n+'.',
- start:'Нажмите жёлтую клавишу. Я подожду.',longer:'Держите дольше, пока клавиша зелёная.',on:'Голос включён. Я буду рассказывать и подсказывать.'};
+const Y={need:(n,r)=>`Нужна нота ${aloud(n)}. Она ${r?'правее':'левее'}.`,acc:p=>`Точность: ${num(p)} ${plural(p,'процент','процента','процентов')}.`,err:(n,l)=>`Чаще всего ошибка на ноте ${aloud(n)}${l?' в левой руке':''}.`,place:(a,b)=>b>a?`Трудное место: такты ${num(a)} и ${num(b)}.`:`Трудное место: такт ${num(a)}.`,speed:x=>`Прибавьте скорость до ${num(x)=='сто'?'ста':({60:'шестидесяти',70:'семидесяти',80:'восьмидесяти',90:'девяноста'})[x]} процентов.`,song:n=>'Урок: '+n+'.',
+ start:'Нажмите жёлтую клавишу. Я подожду.',longer:'Держите дольше, пока клавиша зелёная.',day:'План на сегодня выполнен. Можно отдохнуть до завтра.',on:'Голос включён. Я буду рассказывать и подсказывать.'};
 const avg=v=>v.length?v.reduce((a,b)=>a+b,0)/v.length:0,dev=v=>{const m=avg(v);return Math.sqrt(avg(v.map(x=>(x-m)**2)))};
 function analyse(gs,t,pc,ex,tempo,two,bars,bt=4,know=true){const ns=gs.flatMap(g=>g.notes.map(n=>({...n,g}))),bad=n=>t?n.miss:n.g.err,B=n=>Math.floor(n.beat/bt),errs=ns.filter(bad),off=ns.filter(n=>n.off!=null).map(n=>n.off),o={pc,late:Math.round(avg(off)),sway:Math.round(dev(off)),wrong:ex.wrong,missed:errs.length};
  const per=Array.from({length:bars},(_,b)=>errs.filter(n=>B(n)==b).length);let w=0;for(let b=1;b<bars;b++)if(per[b]+(per[b+1]||0)>per[w]+(per[w+1]||0))w=b;const we=Math.min(bars,w+2),sum=per[w]+(per[w+1]||0);
@@ -489,16 +566,16 @@ function analyse(gs,t,pc,ex,tempo,two,bars,bt=4,know=true){const ns=gs.flatMap(g
  else if(tempo<100)set('Ошибок почти нет, можно быстрее.',Y.speed(Math.max(60,Math.min(100,tempo+10))),['tempo',Math.min(100,tempo+10)]);
  else set('Замечаний нет.','Переходите к следующему уроку.',['next']);
  return o}
-function section(L,x,y,hand){const cut=s=>s?s.split('|').slice(x,y).join('|'):'';open_(L,'wait',{bt:L.bt,r:hand=='l'?'':cut(L.r),l:hand=='r'?'':cut(L.l),x,y,hand})}
+function section(L,x,y,hand){const cut=s=>s?s.split('|').slice(x,y).join('|'):'';open_(L,'wait',{bt:L.bt,r:hand=='l'?'':cut(L.r),m:hand=='l'?'':cut(L.m),l:hand=='r'?'':cut(L.l),x,y,hand})}
 function actBtn(act,L){const i=LES.indexOf(L),nx=LES[i+1],[k,x,y,hd]=act;return{again:['Сыграть ещё раз',()=>{open_(L,mode=='talk'?'wait':mode,sec);begin()}],wait:['Играть без спешки',()=>{open_(L,'wait');begin()}],time:['Играть под счёт',()=>{open_(L,'time',sec);begin()}],demo:['Послушать',()=>{open_(L,'time',sec);demo()}],
  tempo:['Играть со скоростью '+x+'%',()=>{S.tempo=x;open_(L,'time',sec);begin()}],sec:[hd?`Играть только ${hd=='l'?'левой':'правой'}`:'Повторить трудное место',()=>{section(L,x,y,hd);begin()}],next:nx?['Дальше: '+nx.n,()=>open_(nx)]:['К урокам',goHome]}[k]}
 function finish(acc,ex){const pc=Math.round(acc*100),t=mode=='time',drill=cur.id=='drill',part=!!sec,st=!t?1:pc>=90&&S.tempo==100?3:pc>=70?2:pc>=60?1:0,ti=LES.findIndex(l=>l.id=='takt');
  const o=analyse(P.groups,t,pc,ex,S.tempo,!!(P.r&&P.l),P.end/P.bt,P.bt,LES.indexOf(cur)>=ti&&!part);halt();const L=cur;
  if(part&&pc>=90){o.fix=['Этот кусочек получается.'];o.step='Верните его на место: сыграйте всё целиком.';o.act=['whole']}else if(part&&o.act[0]=='sec')o.act=o.act[3]?['sec',sec.x,sec.y,o.act[3]]:['again'];
- if(!drill&&!part){const q=S.les[L.id]||{s:0,a:0,n:0};S.les[L.id]={s:Math.max(q.s,st),a:Math.max(q.a,pc),n:q.n+1}}
+ const was=planNow();if(!drill&&!part){const q=S.les[L.id]||{s:0,a:0,n:0};S.les[L.id]={s:Math.max(q.s,st),a:Math.max(q.a,pc),n:q.n+1}}
  const talk=[Y.acc(pc),o.good,...o.fix,...(drill?[]:[o.step])];
- if(!drill)S.runs=[...(S.runs||[]),{t:Date.now(),id:L.id,m:mode,pc,tempo:t?S.tempo:0,part,late:o.late,sway:o.sway,wrong:o.wrong,bars:o.bars,names:o.names,fix:o.fix.join(' '),say:[...o.fix,o.step],step:o.step,act:o.act}].slice(-20);save(true);
- $('resin').innerHTML=`<h2>${pc>=60?'Сыграно!':'Ещё немного'}</h2>${drill||part?'':starSvg(st,'big')}<p><span class="score">${pc}%</span> ${t?'нот вовремя':'с первого раза'}</p><dl class="tips"><dt>Что получилось</dt><dd>${o.good}</dd><dt>Что улучшить</dt><dd>${o.fix.join(' ')}</dd>${drill?'':`<dt>Что делать дальше</dt><dd>${o.step}</dd>`}</dl><div class="row"></div><p class="hint">Педаль нажимает жёлтую кнопку.${LES.indexOf(L)>=0&&LES.indexOf(L)<LES.length-1?' Подержите её две секунды, и откроется следующий урок.':''}</p>`;
+ if(!drill)S.runs=[...(S.runs||[]),{t:Date.now(),id:L.id,m:mode,pc,tempo:t?S.tempo:0,part,late:o.late,sway:o.sway,wrong:o.wrong,bars:o.bars,names:o.names,fix:o.fix.join(' '),say:[...o.fix,o.step],step:o.step,act:o.act}].slice(-20);note(pc);const doneDay=planNow()>was;if(doneDay)talk.push(Y.day);save(true);
+ $('resin').innerHTML=`<h2>${pc>=60?'Сыграно!':'Ещё немного'}</h2>${drill||part?'':starSvg(st,'big')}<p><span class="score">${pc}%</span> ${t?'нот вовремя':'с первого раза'}</p><dl class="tips"><dt>Что получилось</dt><dd>${o.good}</dd><dt>Что улучшить</dt><dd>${o.fix.join(' ')}</dd>${drill?'':`<dt>Что делать дальше</dt><dd>${o.step}</dd>`}</dl>${doneDay?`<p><b>${Y.day}</b></p>`:''}<div class="row"></div><p class="hint">Педаль нажимает жёлтую кнопку.${LES.indexOf(L)>=0&&LES.indexOf(L)<LES.length-1?' Подержите её две секунды, и откроется следующий урок.':''}</p>`;
  const row=$('resin').querySelector('.row'),add=(l,c,f)=>{const b=document.createElement('button'),g=()=>{hush();$('res').close();f()};b.textContent=l;b.className=c;b.onclick=g;b.addEventListener('go',g);row.append(b)};
  if(drill)add('Новые ноты','main',()=>{drillOpen();begin()});else if(o.act[0]=='whole')add('Сыграть целиком','main',()=>{open_(L,'wait');begin()});else add(...(b=>[b[0],'main',b[1]])(actBtn(o.act,L)));
  if(o.act[0]!='again'&&!drill)add('Ещё раз','line',begin);if(!drill&&o.act[0]!='next'&&LES.indexOf(L)<LES.length-1)add('Следующий урок','line',nextLesson);
@@ -529,9 +606,24 @@ function voiceBtn(row,parts,label='Повторить вслух'){const b=docum
 function voiceUi(){for(const b of [$('vo1'),$('vo2')]){b.textContent=S.voice?'Голос включён':'Голос выключен';b.setAttribute('aria-pressed',S.voice)}}
 $('vo1').onclick=$('vo2').onclick=()=>{S.voice=!S.voice;save();voiceUi();audio();if(!S.voice){if(!IN)hush();else IN.toggle(),IN.toggle();vmsg('')}else if(IN)IN.toggle(),IN.toggle();else tell(Y.on)};
 
+/* ---------- план на 14 дней ---------- */
+// c: день-концерт, старые песни нужно сыграть заново
+const PLAN=[['Посадка и До',['fing','do']],['Три клавиши, коротко и долго',['dorem','len']],['Первая песня',['takt','buns']],['Вся правая рука',['five','moon']],['Песня про Мэри',['mary']],['Мелодия Бетховена',['ode']],['Концерт первой недели',['buns','mary','ode'],1],['Левая рука',['largo','bass']],['Мелодия левой рукой',['five2','odel']],['Две руки вместе',['turn','both']],['Ода двумя руками',['odeb']],['Аккорды',['chord']],['Звёздочка',['star']],['Концерт двух недель',['ode','odeb','star'],1]];
+const stepDone=(i,id)=>PLAN[i][2]?(S.runs||[]).some(r=>r.id==id&&!r.part&&r.t>(S.plan[i-1]||0)):got(id)>0;
+// Номер текущего дня плана (с нуля); 14, когда план пройден
+function planNow(){for(let i=0;i<PLAN.length;i++){if(S.plan[i])continue;if(PLAN[i][1].every(id=>stepDone(i,id)))S.plan[i]=Date.now();else return i}return PLAN.length}
+const known=()=>Object.values(S.notes).filter(v=>v[0]>2&&v[1]<=v[0]*.4).length;
+function note(pc){const k=day(),h=S.hist[k]||{n:0,p:0};S.hist[k]={n:h.n+1,p:(h.p*h.n+pc)/(h.n+1),k:known(),l:LES.filter(l=>got(l.id)).length}}
+function planUi(){const i=planNow(),end=i==PLAN.length,today=Object.values(S.plan).some(t=>day(new Date(t))==day()),mn=Math.floor((S.days[day()]||0)/60),el=$('plan'),D=PLAN[Math.min(i,13)];
+ const ds=Object.keys(S.hist).sort(),a=S.hist[ds[0]],b=S.hist[ds.at(-1)],row=(t,x,y)=>`<tr><th>${t}</th><td>${x}</td><td><b>${y}</b></td></tr>`;
+ el.innerHTML=`<h3>${end?'Две недели пройдены':`День ${i+1} из 14: ${D[0]}`}</h3><div class="pd" role="img" aria-label="Выполнено дней: ${i} из 14">${PLAN.map((_,j)=>`<i class="${S.plan[j]?'f':j==i?'n':''}">${j+1}</i>`).join('')}</div>`+
+  (end?'<p>План выполнен. Дальше идите по урокам в своём темпе.</p>':`${today?'<p>На сегодня план уже выполнен. Можно отдохнуть или взять следующий день.</p>':''}<ul>${D[1].map(id=>`<li class="${stepDone(i,id)?'ok':''}">${stepDone(i,id)?'✓':'○'} ${LES.find(l=>l.id==id).n}${D[2]?', сыграть ещё раз':''}</li>`).join('')}</ul>`)+
+  `<p>Сегодня за пианино ${mn} из 15 минут</p><div class="pm"><i style="width:${Math.min(100,mn/15*100)}%"></i></div>`+
+  (a?ds.length>1?`<table><tr><td></td><td>Первый день</td><td>Сейчас</td></tr>${row('Знакомых клавиш',a.k,b.k)}${row('Пройдено уроков',a.l,b.l)}${row('Верных нот',Math.round(a.p)+'%',Math.round(b.p)+'%')}</table>`:`<p>Первый день записан: знакомых клавиш ${a.k}, пройдено уроков ${a.l}, верных нот ${Math.round(a.p)}%. В следующий раз здесь будет сравнение.</p>`:'')}
+
 /* ---------- экраны ---------- */
 function setMode(m){leave();halt();mode=m;for(const b of $('tabs').children)b.setAttribute('aria-selected',b.dataset.m==m);$('talk').hidden=m!='talk';$('ibar').hidden=m!='talk';$('dots').hidden=m=='talk';$('tl').hidden=m!='time';$('bar').hidden=m=='talk';
- say(m=='wait'?'Нажмите «Начать». Я подожду вас на каждой ноте.':m=='time'?'Сначала щелчки для счёта, потом полоски поедут сами.':'');$('nl').hidden=!!cur?.v;$('nm').hidden=(cur?.v||S.view)!='notes';draw();aim();snap()}
+ say(m=='wait'?'Нажмите «Начать». Я подожду вас на каждой ноте.':m=='time'?'Сначала щелчки для счёта, потом полоски поедут сами.':'');$('nl').hidden=!!cur?.v||P.bt==6;$('nm').hidden=!asNotes();draw();aim();snap()}
 function open_(L,m='talk',sc=null){leave();halt();hush();cur=L;sec=sc;P=build(sc||L);if(m=='talk'&&!L.s)m='wait';$('home').hidden=true;$('play').hidden=false;$('ttl').textContent=L.n+(sc?sc.hand?sc.hand=='l'?': левая рука':': правая рука':`: ${sc.y-sc.x>1?'такты '+(sc.x+1)+'–'+sc.y:'такт '+(sc.x+1)}`:'');$('tabs').children[0].hidden=!L.s||!!sc;
  $('tempo').value=S.tempo;$('tv').textContent=S.tempo+'%';$('names').checked=S.names;$('notes').checked=S.view=='notes';setMode(m);status();scrollTo(0,0);if(m=='talk'){audio();intro(L)}else keyboard()}
 function drillOpen(){const pool=[60,62,64];LES.filter(l=>got(l.id)).forEach(l=>build(l).groups.forEach(g=>g.notes.forEach(n=>!isBlack(n.midi)&&(pool.includes(n.midi)||pool.push(n.midi)))));
